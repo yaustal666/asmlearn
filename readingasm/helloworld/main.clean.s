@@ -1,0 +1,20 @@
+	.text
+	.section	.rodata
+.LC0:
+	.string	"Hello world"
+	.text
+	.globl	main
+main:
+.LFB0:
+	push	rbp
+	mov	rbp, rsp
+
+	lea	rax, .LC0[rip]
+	mov	rdi, rax
+	mov	eax, 0
+	call	printf@PLT
+	
+	mov	eax, 0
+	pop	rbp
+	ret
+.LFE0:
